@@ -1,0 +1,40 @@
+{
+  "id": "ChIJN1t_tDeuEmsRUsoyG83frY4",
+  "displayName": { "text": "Sushi Addicts", "languageCode": "en" },
+  "formattedAddress": "123 Main St, Coimbatore, Tamil Nadu 641001, India",
+  "location": { "latitude": 11.0168, "longitude": 76.9558 },
+  "regularOpeningHours": {
+    "periods": [
+      { "open": { "day": 1, "hour": 11, "minute": 0 }, "close": { "day": 1, "hour": 22, "minute": 0 } },
+      { "open": { "day": 2, "hour": 11, "minute": 0 }, "close": { "day": 2, "hour": 22, "minute": 0 } }
+    ],
+    "weekdayDescriptions": ["Monday: 11:00 AM – 10:00 PM", "Tuesday: 11:00 AM – 10:00 PM"]
+  },
+  "photos": [
+    { "name": "places/abc/photos/1" },
+    { "name": "places/abc/photos/2" },
+    { "name": "places/abc/photos/3" },
+    { "name": "places/abc/photos/4" },
+    { "name": "places/abc/photos/5" },
+    { "name": "places/abc/photos/6" },
+    { "name": "places/abc/photos/7" },
+    { "name": "places/abc/photos/8" },
+    { "name": "places/abc/photos/9" },
+    { "name": "places/abc/photos/10" }
+  ],
+  "rating": 4.5,
+  "userRatingCount": 250,
+  "websiteUri": "https://sushiaddicts.com",
+  "nationalPhoneNumber": "+91 99999 99999",
+  "priceLevel": "PRICE_LEVEL_MODERATE",
+  "editorialSummary": { "text": "Authentic Japanese sushi restaurant with fresh ingredients." },
+  "primaryType": "japanese_restaurant",
+  "servesBreakfast": false,
+  "servesLunch": true,
+  "servesDinner": true,
+  "reservable": true,
+  "delivery": true,
+  "takeout": true,
+  "dineIn": true,
+  "businessStatus": "OPERATIONAL"
+}

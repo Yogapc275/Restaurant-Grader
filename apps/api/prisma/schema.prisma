@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ScanStatus {
+  pending
+  running
+  completed
+  failed
+  partial
+}
+
+enum AnalyzerName {
+  gbp
+  reviews
+  competitors
+  website
+  seo
+  ordering
+}
+
+enum AnalyzerStatus {
+  pending
+  running
+  completed
+  failed
+  timeout
+}
+
+enum FindingSeverity {
+  critical
+  warning
+  info
+}
+
+enum FindingCategory {
+  gbp
+  reviews
+  seo
+  ordering
+}
+
+model Scan {
+  id                String    @id @default(uuid())
+  placeId           String
+  status            ScanStatus @default(pending)
+  submittedByEmail  String?
+  /// @db.Inet
+  submittedByIp     String?
+  scoreVersion      String
+  overallScore      Int?
+  gbpScore          Int?
+  reviewsScore      Int?
+  seoScore          Int?
+  orderingScore     Int?
+  shareSlug         String?   @unique
+  startedAt         DateTime?
+  completedAt       DateTime?
+  narrativeMd       String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  analyzerRuns  ScanAnalyzerRun[]
+  findings      ScanFinding[]
+  competitors   ScanCompetitor[]
+
+  @@index([placeId, createdAt(sort: Desc)])
+  @@index([shareSlug])
+  @@map("scans")
+}
+
+model ScanAnalyzerRun {
+  id           String         @id @default(uuid())
+  scanId       String
+  analyzer     AnalyzerName
+  status       AnalyzerStatus @default(pending)
+  startedAt    DateTime?
+  completedAt  DateTime?
+  errorMessage String?
+  rawPayload   Json?
+  costUsdCents Int            @default(0)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  scan Scan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+
+  @@unique([scanId, analyzer])
+  @@map("scan_analyzer_runs")
+}
+
+model ScanFinding {
+  id                        String          @id @default(uuid())
+  scanId                    String
+  severity                  FindingSeverity
+  category                  FindingCategory
+  code                      String
+  title                     String
+  recommendation            String
+  estimatedImpactUsdMonthly Int?
+  createdAt                 DateTime        @default(now())
+
+  scan Scan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+
+  @@map("scan_findings")
+}
+
+model ScanCompetitor {
+  id                   String   @id @default(uuid())
+  scanId               String
+  placeId              String
+  name                 String
+  rating               Decimal? @db.Decimal(2, 1)
+  reviewCount          Int?
+  distanceMeters       Int
+  hasDirectOrdering    Boolean?
+  gbpCompletenessScore Int?
+  createdAt            DateTime @default(now())
+
+  scan Scan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+
+  @@map("scan_competitors")
+}
+
+model PlaceCache {
+  placeId   String
+  source    String
+  payload   Json
+  fetchedAt DateTime
+  expiresAt DateTime
+
+  @@id([placeId, source])
+  @@map("place_cache")
+}
+
+model PagespeedCache {
+  urlHash   String   @id
+  url       String
+  payload   Json
+  fetchedAt DateTime
+  expiresAt DateTime
+
+  @@map("pagespeed_cache")
+}

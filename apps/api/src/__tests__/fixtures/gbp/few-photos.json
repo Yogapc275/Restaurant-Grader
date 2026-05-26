@@ -1,0 +1,20 @@
+{
+  "id": "ChIJN1t_tDeuEmsRUsoyG83frY5",
+  "displayName": { "text": "Few Photos Restaurant", "languageCode": "en" },
+  "formattedAddress": "789 Pine Rd, Coimbatore, Tamil Nadu 641001, India",
+  "regularOpeningHours": {
+    "periods": [{ "open": { "day": 1, "hour": 11, "minute": 0 }, "close": { "day": 1, "hour": 22, "minute": 0 } }]
+  },
+  "photos": [
+    { "name": "places/abc/photos/1" },
+    { "name": "places/abc/photos/2" },
+    { "name": "places/abc/photos/3" }
+  ],
+  "websiteUri": "https://example.com",
+  "nationalPhoneNumber": "+91 77777 77777",
+  "editorialSummary": { "text": "A local restaurant." },
+  "delivery": true,
+  "takeout": true,
+  "dineIn": true,
+  "businessStatus": "OPERATIONAL"
+}
